@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The AI Enablement Audit — Expanded Future</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg-deep: #0D0221;
+    --bg-navy: #0A0E27;
+    --card: #1E1145;
+    --circle: #4C3A8F;
+    --accent: #7B61FF;
+    --soft: #A78BFA;
+    --muted: #B8A9D4;
+    --card-text: #E8E0F0;
+    --white: #FFFFFF;
+    --border: #333333;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-deep);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Decorative circles */
+  .circles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .circle-large {
+    position: absolute;
+    top: -220px; right: -180px;
+    width: 620px; height: 520px;
+    border-radius: 50%;
+    background: rgba(76, 58, 143, 0.38);
+    border: 1px solid var(--border);
+  }
+  .circle-small {
+    position: absolute;
+    bottom: 5%; left: -200px;
+    width: 520px; height: 420px;
+    border-radius: 50%;
+    background: rgba(76, 58, 143, 0.23);
+    border: 1px solid var(--border);
+  }
+
+  .page-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* NAV */
+  nav {
+    padding: 32px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .wordmark {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 80px 0 56px;
+  }
+  .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(36px, 6vw, 52px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 span {
+    color: var(--accent);
+  }
+  .hero-sub {
+    font-family: 'Lora', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--soft);
+    line-height: 1.6;
+    margin-bottom: 40px;
+    max-width: 540px;
+  }
+
+  /* PROBLEM BLOCK */
+  .problem {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 28px 32px;
+    margin-bottom: 56px;
+  }
+  .problem p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--card-text);
+  }
+  .problem p + p {
+    margin-top: 14px;
+  }
+  .problem strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  /* FRAMEWORK */
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 32px;
+    line-height: 1.25;
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 56px;
+  }
+  .pillar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 24px 28px;
+  }
+  .pillar-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .pillar h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+  .pillar p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* WHAT YOU GET */
+  .output-block {
+    margin-bottom: 56px;
+  }
+  .output-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 24px;
+  }
+  .output-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(51,51,51,0.6);
+    font-size: 15px;
+    color: var(--card-text);
+    line-height: 1.6;
+  }
+  .output-list li:last-child {
+    border-bottom: none;
+  }
+  .check {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(123, 97, 255, 0.18);
+    border: 1px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .check svg {
+    width: 10px;
+    height: 10px;
+    stroke: var(--accent);
+    stroke-width: 2.5;
+    fill: none;
+  }
+
+  /* FORM */
+  .form-section {
+    background: var(--bg-navy);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 40px 36px;
+    margin-bottom: 56px;
+  }
+  .form-section h2 {
+    font-family: 'Inter', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .form-section .form-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+
+  .field {
+    margin-bottom: 16px;
+  }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  input[type="text"],
+  input[type="email"] {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input[type="text"]::placeholder,
+  input[type="email"]::placeholder {
+    color: rgba(184,169,212,0.45);
+  }
+  input[type="text"]:focus,
+  input[type="email"]:focus {
+    border-color: var(--accent);
+  }
+
+  .submit-btn {
+    width: 100%;
+    margin-top: 8px;
+    padding: 16px;
+    background: var(--accent);
+    border: none;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    cursor: pointer;
+    letter-spacing: 0.01em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .submit-btn:hover {
+    background: #6a52e8;
+    transform: translateY(-1px);
+  }
+  .submit-btn:active {
+    transform: translateY(0);
+  }
+  .privacy-note {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 14px;
+    opacity: 0.7;
+  }
+
+  /* ABOUT */
+  .about {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    padding: 40px 0;
+    border-top: 1px solid var(--border);
+    margin-bottom: 56px;
+  }
+  .avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--circle);
+    border: 2px solid var(--accent);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .about-text p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .about-text strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 24px 0 40px;
+    border-top: 1px solid rgba(51,51,51,0.5);
+    text-align: center;
+  }
+  footer p {
+    font-size: 12px;
+    color: var(--muted);
+    opacity: 0.6;
+  }
+
+  /* FADE IN */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero, .problem, .pillars, .output-block, .form-section, .about {
+    animation: fadeUp 0.55s ease both;
+  }
+  .problem  { animation-delay: 0.1s; }
+  .pillars  { animation-delay: 0.18s; }
+  .output-block { animation-delay: 0.24s; }
+  .form-section { animation-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<div class="circles">
+  <div class="circle-large"></div>
+  <div class="circle-small"></div>
+</div>
+
+<div class="page-wrap">
+
+  <nav>
+    <a class="wordmark" href="https://expandedfuture.substack.com" target="_blank" rel="noopener">Expanded Future</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="eyebrow">Free tool for leaders</p>
+    <h1>Your AI adoption has stalled.<br>Here's <span>where</span> and why.</h1>
+    <p class="hero-sub">Most organisations think they have an AI tools problem. They actually have three — and none of them are the ones being discussed in the boardroom.</p>
+  </section>
+
+  <!-- PROBLEM -->
+  <div class="problem">
+    <p>Your people are using AI to summarise meeting notes. Meanwhile, the organisations pulling ahead have retrained everyone from finance to sales to <strong>build their own tools.</strong></p>
+    <p>The gap isn't the technology. It's <strong>Access, Enablement, and Mentorship</strong> — and most leadership teams haven't looked honestly at where they're falling short on all three.</p>
+    <p>This audit takes ten minutes. The output tells you what to fix first.</p>
+  </div>
+
+  <!-- FRAMEWORK -->
+  <div class="output-block">
+    <p class="section-label">The framework</p>
+    <h2 class="section-title">Three things separating stuck organisations from ones moving fast</h2>
+    <div class="pillars">
+      <div class="pillar">
+        <p class="pillar-num">01 — Access</p>
+        <h3>Do your people have permission to try?</h3>
+        <p>Not just tool access. Psychological safety. Clear guidance on what's approved. The freedom to experiment without fear of getting it wrong publicly.</p>
+      </div>
+      <div class="pillar">
+        <p class="pillar-num">02 — Enablement</p>
+        <h3>Is AI connected to actual work?</h3>
+        <p>Not training days. Workflow integration. Are people shown how AI fits the specific tasks they do every day — or left to figure it out alone?</p>
+      </div>
+      <div class="pillar">
+        <p class="pillar-num">03 — Mentorship</p>
+        <h3>Is capability spreading — or staying pocketed?</h3>
+        <p>Who in your organisation is a step ahead, and are they actively helping others catch up? Or is expertise sitting with a few people, unshared?</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT YOU GET -->
+  <div class="output-block">
+    <p class="section-label">What you get</p>
+    <h2 class="section-title">A clear read on where your organisation actually is</h2>
+    <ul class="output-list">
+      <li>
+        <span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>
+        <span>The AI Enablement Audit — a prompt file you paste into Claude or ChatGPT for a genuine diagnostic conversation tailored to your organisation</span>
+      </li>
+      <li>
+        <span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>
+        <span>A clear output identifying your strongest pillar, your biggest gap, and one concrete action worth taking first</span>
+      </li>
+      <li>
+        <span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>
+        <span>Access to the Expanded Future newsletter — practical thinking on AI adoption, behaviour change, and what's actually working in organisations</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-section" id="signup">
+    <h2>Get the audit</h2>
+    <p class="form-sub">Enter your details below. You'll get the audit straight to your inbox — along with the Expanded Future newsletter.</p>
+
+    <!-- Replace this form action with your Mailchimp embed action URL -->
+    <form action="YOUR_MAILCHIMP_ACTION_URL" method="post" target="_blank" novalidate>
+      <div class="field">
+        <label for="fname">First name</label>
+        <input type="text" id="fname" name="FNAME" placeholder="Your first name" required>
+      </div>
+      <div class="field">
+        <label for="email">Work email</label>
+        <input type="email" id="email" name="EMAIL" placeholder="you@company.com" required>
+      </div>
+      <!-- Mailchimp anti-bot honeypot — do not remove -->
+      <div style="position:absolute; left:-5000px;" aria-hidden="true">
+        <input type="text" name="b_XXXX" tabindex="-1" value="">
+      </div>
+      <button type="submit" class="submit-btn">Send me the audit →</button>
+      <p class="privacy-note">No spam. Unsubscribe any time.</p>
+    </form>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="about">
+    <div class="avatar">KM</div>
+    <div class="about-text">
+      <strong>Katie McPhee — Founder, Expanded Future</strong>
+      <p>Katie works with leadership teams who are stuck on AI transformation. Her core argument: the blockers are behavioural, not technical. She holds an MSc in Behaviour Change and advises organisations on what actually shifts AI adoption — not just what looks good in a strategy deck.</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>© Expanded Future · <a href="https://expandedfuture.substack.com" style="color:inherit;text-decoration:none;" target="_blank">expandedfuture.substack.com</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
