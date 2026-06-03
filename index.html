@@ -233,6 +233,61 @@
     fill: none;
   }
 
+  /* STEPS */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 24px;
+  }
+  .step {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 20px 0;
+  }
+  .step-num {
+    font-family: 'Inter', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    min-width: 40px;
+    flex-shrink: 0;
+  }
+  .step-body h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .step-body p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .step-divider {
+    height: 1px;
+    background: rgba(51,51,51,0.6);
+    margin: 0;
+  }
+  .explainer-note {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: rgba(123,97,255,0.08);
+    border: 1px solid rgba(123,97,255,0.25);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-top: 8px;
+  }
+  .explainer-note p {
+    font-size: 13px;
+    color: var(--soft);
+    line-height: 1.65;
+  }
+
   /* FORM */
   .form-section {
     background: var(--bg-navy);
@@ -451,28 +506,48 @@
     </ul>
   </div>
 
+  <!-- HOW IT WORKS -->
+  <div class="output-block">
+    <p class="section-label">How it works</p>
+    <h2 class="section-title">Three steps. Ten minutes.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <h3>Sign up below</h3>
+          <p>You'll get the audit file straight to your inbox.</p>
+        </div>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <h3>Paste it into Claude or ChatGPT</h3>
+          <p>The audit is a prompt file — copy the whole thing and paste it into any AI tool as your first message. No account or setup needed beyond that.</p>
+        </div>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <h3>Answer the questions</h3>
+          <p>The AI walks you through Access, Enablement, and Mentorship — and gives you a specific output: where you're strongest, where the gap is, and what to do first.</p>
+        </div>
+      </div>
+    </div>
+    <div class="explainer-note">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:2px"><circle cx="8" cy="8" r="7" stroke="#7B61FF" stroke-width="1.5"/><path d="M8 7v4M8 5.5v.5" stroke="#7B61FF" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <p>The audit works as a conversation — not a form. The AI asks you questions, you answer honestly, and it synthesises a diagnosis specific to your organisation. About ten minutes.</p>
+    </div>
+  </div>
+
   <!-- FORM -->
   <div class="form-section" id="signup">
     <h2>Get the audit</h2>
     <p class="form-sub">Enter your details below. You'll get the audit straight to your inbox — along with the Expanded Future newsletter.</p>
-
-    <!-- Replace this form action with your Mailchimp embed action URL -->
-    <form action="YOUR_MAILCHIMP_ACTION_URL" method="post" target="_blank" novalidate>
-      <div class="field">
-        <label for="fname">First name</label>
-        <input type="text" id="fname" name="FNAME" placeholder="Your first name" required>
-      </div>
-      <div class="field">
-        <label for="email">Work email</label>
-        <input type="email" id="email" name="EMAIL" placeholder="you@company.com" required>
-      </div>
-      <!-- Mailchimp anti-bot honeypot — do not remove -->
-      <div style="position:absolute; left:-5000px;" aria-hidden="true">
-        <input type="text" name="b_XXXX" tabindex="-1" value="">
-      </div>
-      <button type="submit" class="submit-btn">Send me the audit →</button>
-      <p class="privacy-note">No spam. Unsubscribe any time.</p>
-    </form>
+    <iframe data-tally-src="https://tally.so/embed/81MOJA?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="284" frameborder="0" marginheight="0" marginwidth="0" title="AI Enablement Audit signup"></iframe>
+    <script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w;s.onload=v;s.onerror=v;d.body.appendChild(s);}</script>
+    <p class="privacy-note">No spam. Unsubscribe any time.</p>
   </div>
 
   <!-- ABOUT -->
